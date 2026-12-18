@@ -6,8 +6,9 @@
 
 #include "units.h"
 
-/* Largest sector multiple below the FATX file size limit of 4 GiB - 1. */
-#define SPLIT_PART_BYTES 0xFFFFF800ull
+/* dvd2xbox's slice size (4 GiB - 2 MiB): FATX rounds a file up to whole
+ * clusters, and the allocation must stay below 4 GiB for clusters up to 2 MiB. */
+#define SPLIT_PART_BYTES 0xFFE00000ull
 _Static_assert(SPLIT_PART_BYTES % 2048 == 0, "parts must end on a sector boundary");
 
 struct split_part_index {

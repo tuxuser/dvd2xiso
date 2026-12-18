@@ -6,7 +6,7 @@
 - Leaves out the unused space on the disc by default, so images are often far smaller than the 7 GB disc.
 - Shows the drive state live (open, closing, detecting and so on), and the game's name, size and title image once detected.
 - Opens and closes the tray from the controller.
-- Splits images larger than 4 GiB into `.1.iso` and `.2.iso` parts, because FATX cannot hold bigger files.
+- Splits images of nearly 4 GiB or more into `.1.iso` and `.2.iso` parts, because FATX cannot hold bigger files.
 - Shows a progress bar with transfer rate, elapsed time and ETA.
 - Lets you pick the destination folder from a folder browser. Your choice is remembered.
 
@@ -26,7 +26,7 @@ Each game lands in its own folder named after the title:
 E:\Games\Halo_ Combat Evolved\Halo_ Combat Evolved.iso
 ```
 
-The main screen shows how much real game data the disc holds and how big your image will be. Images over 4 GiB are split into parts. Loaders that support split XISO images (for example [Cerbios](https://www.cerbios.com/) and [XBMC4Gamers](https://github.com/Rocky5/XBMC4Gamers)) open them directly.
+The main screen shows how much real game data the disc holds and how big your image will be. Images of nearly 4 GiB or more are split into parts. Loaders that support split XISO images (for example [Cerbios](https://www.cerbios.com/) and [XBMC4Gamers](https://github.com/Rocky5/XBMC4Gamers)) open them directly.
 
 Full images contain the whole game partition. The copy-protection sectors the drive refuses to read are written as zeros, as other on-console rippers do. Rebuilt images never touch those sectors.
 
