@@ -1,0 +1,50 @@
+name: Build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+env:
+  NXDK_REF: 14d5ee97e73347c973f1f57b68b79ec08c9e77f2
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: dvd2xiso
+
+      - uses: actions/checkout@v7
+        with:
+          repository: XboxDev/nxdk
+          ref: ${{ env.NXDK_REF }}
+          path: nxdk
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get -y update
+          sudo apt-get -y install clang llvm lld pkgconf cmake
+
+      - name: Build extract-xiso
+        run: |
+          cmake -S nxdk/tools/extract-xiso -B nxdk/tools/extract-xiso/build
+          cmake --build nxdk/tools/extract-xiso/build
+
+      - name: Test
+        working-directory: dvd2xiso
+        run: make test
+
+      - name: Build
+        working-directory: dvd2xiso
+        run: |
+          eval "$(../nxdk/bin/activate -s)"
+          make -j"$(nproc)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dvd2xiso
+          path: dvd2xiso/bin/default.xbe
