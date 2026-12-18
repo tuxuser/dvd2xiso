@@ -1,0 +1,14 @@
+total=64 data=16 segments=13
+zero   out=0 count=32
+memory out=32 count=1
+memory out=33 count=1
+memory out=34 count=1
+memory out=35 count=1
+memory out=36 count=1
+memory out=37 count=1
+disc   out=38 count=1 disc=1100
+disc   out=39 count=2 disc=1200
+disc   out=41 count=1 disc=1800
+disc   out=42 count=3 disc=2500
+disc   out=45 count=4 disc=3500
+zero   out=49 count=15

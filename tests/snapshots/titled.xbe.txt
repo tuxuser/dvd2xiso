@@ -1,0 +1,5 @@
+error=0
+headers_size=0x400
+title_id=4D530064
+title="Test Title ?!"
+title_image offset=0x1000 size=0x30

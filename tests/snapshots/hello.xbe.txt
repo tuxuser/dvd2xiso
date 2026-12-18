@@ -1,0 +1,5 @@
+error=0
+headers_size=0x5b9
+title_id=FFFF0002
+title="nxdk sample - hello"
+title_image absent

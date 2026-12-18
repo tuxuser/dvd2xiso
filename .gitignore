@@ -1,0 +1,7 @@
+/bin/
+/main.exe
+/.title_image.stamp
+*.obj
+*.d
+/tests/test_runner
+/tests/out/
