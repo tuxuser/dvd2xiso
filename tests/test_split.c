@@ -1,6 +1,13 @@
 #include "check.h"
 #include "split.h"
 
+/* Whole clusters up to 2 MiB still leave the allocation below 4 GiB. */
+static void part_fits_fatx(void)
+{
+    CHECK_EQ_U64(SPLIT_PART_BYTES % (2ull << 20), 0);
+    CHECK(SPLIT_PART_BYTES < (1ull << 32));
+}
+
 static void part_count(void)
 {
     CHECK_EQ_U64(split_part_count(bytes_of(0)).value, 1);
@@ -39,6 +46,7 @@ static void part_name(void)
 
 void test_split(void)
 {
+    part_fits_fatx();
     part_count();
     locate();
     part_name();
